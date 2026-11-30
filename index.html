@@ -580,9 +580,7 @@
      */
     function bindEvents() {
       document.getElementById('copyLinkBtn')?.addEventListener('click', async () => {
-        const shareUrl = window.location.href && window.location.href.startsWith('http')
-          ? window.location.href
-          : 'https://santoslicie-byte.github.io/casa-da-gente/';
+        const shareUrl = 'https://santoslicie-byte.github.io/casadagente.links/';
 
         copyToClipboard(shareUrl, 'Link copiado!');
       });
