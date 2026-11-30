@@ -46,11 +46,11 @@
   <style>
     /* Fundo escuro sofisticado com brilho dourado sutil */
     body {
-      background-color: #10090a;
+      background-color: #09090b;
       background-image:
-        radial-gradient(circle at 50% -10%, rgba(150, 42, 48, 0.2), transparent 55%),
-        radial-gradient(circle at 85% 25%, rgba(173, 66, 65, 0.1), transparent 45%),
-        linear-gradient(180deg, #10090a 0%, #120b0c 55%, #08090a 100%);
+        radial-gradient(circle at 50% -10%, rgba(212, 175, 55, 0.16), transparent 55%),
+        radial-gradient(circle at 85% 25%, rgba(229, 193, 88, 0.06), transparent 45%),
+        linear-gradient(180deg, #09090b 0%, #0d0d10 55%, #08080a 100%);
       color: #f5f5f4;
       min-height: 100vh;
       overflow-x: hidden;
@@ -178,14 +178,6 @@
       overflow: hidden;
     }
 
-    #linksContainer > .link-card:nth-child(odd) {
-      border-color: rgba(76, 145, 91, 0.42);
-    }
-
-    #linksContainer > .link-card:nth-child(even) {
-      border-color: rgba(173, 66, 65, 0.38);
-    }
-
     .link-card::before {
       content: '';
       position: absolute;
@@ -224,9 +216,13 @@
 
     /* Anel dourado elegante ao redor do emblema */
     .avatar-ring {
-      background: linear-gradient(135deg, #f5dc98, #28764a 38%, #a93036 70%, #c69828);
+      background: linear-gradient(135deg, #f5dc98, #c69828 50%, #7d5b10);
       padding: 2.5px;
       box-shadow: 0 0 32px rgba(212, 175, 55, 0.24);
+    }
+
+    .holiday-wreath {
+      filter: brightness(0.84) saturate(0.78);
     }
 
     /* Scrollbar discreta no painel de edição */
@@ -238,11 +234,11 @@
       background: #0d0d10;
     }
     ::-webkit-scrollbar-thumb {
-      background: rgba(75, 135, 85, 0.5);
+      background: rgba(212, 175, 55, 0.35);
       border-radius: 9999px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: rgba(174, 58, 60, 0.75);
+      background: rgba(212, 175, 55, 0.6);
     }
   </style>
 </head>
@@ -255,7 +251,7 @@
       <div class="avatar-ring relative rounded-full mb-5">
         <img
           src="wreath.png"
-          class="absolute left-1/2 top-1/2 z-0 h-[145%] w-[145%] max-w-none -translate-x-1/2 -translate-y-1/2 object-contain pointer-events-none"
+          class="holiday-wreath absolute left-1/2 top-1/2 z-20 h-[145%] w-[145%] max-w-none -translate-x-1/2 -translate-y-1/2 object-contain pointer-events-none"
           alt=""
           aria-hidden="true"
           draggable="false"
