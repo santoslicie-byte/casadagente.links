@@ -71,6 +71,69 @@
       z-index: 1;
     }
 
+    @keyframes fade-up {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes logo-arrive {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.9);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .avatar-ring {
+      animation: logo-arrive 750ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+    }
+
+    #profileTitle,
+    #profileTagline,
+    #profileBio,
+    #copyLinkBtn,
+    main > .my-7,
+    #linksContainer > .link-card,
+    main > section[aria-label="Localização"],
+    main > footer {
+      animation: fade-up 650ms ease-out backwards;
+    }
+
+    #profileTitle { animation-delay: 120ms; }
+    #profileTagline { animation-delay: 210ms; }
+    #profileBio { animation-delay: 290ms; }
+    #copyLinkBtn { animation-delay: 370ms; }
+    main > .my-7 { animation-delay: 440ms; }
+    #linksContainer > .link-card:nth-child(1) { animation-delay: 500ms; }
+    #linksContainer > .link-card:nth-child(2) { animation-delay: 600ms; }
+    #linksContainer > .link-card:nth-child(3) { animation-delay: 700ms; }
+    #linksContainer > .link-card:nth-child(4) { animation-delay: 800ms; }
+    main > section[aria-label="Localização"] { animation-delay: 850ms; }
+    main > footer { animation-delay: 950ms; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .avatar-ring,
+      #profileTitle,
+      #profileTagline,
+      #profileBio,
+      #copyLinkBtn,
+      main > .my-7,
+      #linksContainer > .link-card,
+      main > section[aria-label="Localização"],
+      main > footer {
+        animation: none;
+      }
+    }
+
     /* Gradiente metálico dourado para títulos e destaques */
     .gold-text {
       background: linear-gradient(135deg, #f7df9c 0%, #d4af37 48%, #b88a1e 100%);
