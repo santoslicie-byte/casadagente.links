@@ -252,7 +252,7 @@
     <!-- Cabeçalho com Emblema, Título, Descrição e Ação Rápida de Compartilhar -->
     <header class="flex flex-col items-center text-center">
       <!-- Logo Casa da Gente -->
-      <div class="avatar-ring rounded-full mb-5">
+      <div class="avatar-ring relative rounded-full mb-5">
         <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-zinc-950 flex items-center justify-center relative overflow-hidden">
           <!-- Brilho interno sutil -->
           <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_25%,rgba(243,213,141,0.18),transparent_70%)]"></div>
@@ -263,6 +263,22 @@
             alt="Logo Casa da Gente Eco Lounge"
           />
         </div>
+        <svg
+          viewBox="0 0 100 80"
+          class="absolute -top-4 -right-2 z-20 h-12 w-14 rotate-12 drop-shadow-lg sm:h-14 sm:w-16"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path
+            d="M11 57 C20 36 42 13 68 8 C62 28 72 46 91 55 C66 62 32 63 11 57Z"
+            fill="#bd252d"
+          />
+          <path
+            d="M11 54 C32 57 70 51 92 52 L96 64 C70 60 36 67 12 65 C6 63 6 56 11 54Z"
+            fill="#fff4e8"
+          />
+          <circle cx="70" cy="9" r="9" fill="#fff4e8" />
+        </svg>
       </div>
 
       <!-- Título -->
