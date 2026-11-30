@@ -56,6 +56,21 @@
       overflow-x: hidden;
     }
 
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background: url('logo.png') center 45% / min(82vw, 560px) auto no-repeat;
+      opacity: 0.045;
+      pointer-events: none;
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+    }
+
     /* Gradiente metálico dourado para títulos e destaques */
     .gold-text {
       background: linear-gradient(135deg, #f7df9c 0%, #d4af37 48%, #b88a1e 100%);
@@ -143,78 +158,30 @@
   <main class="w-full max-w-xl mx-auto px-4 pt-9 pb-14">
     <!-- Cabeçalho com Emblema, Título, Descrição e Ação Rápida de Compartilhar -->
     <header class="flex flex-col items-center text-center">
-      <!-- Avatar / Emblema SVG "Casa da Gente" -->
+      <!-- Logo Casa da Gente -->
       <div class="avatar-ring rounded-full mb-5">
         <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-zinc-950 flex items-center justify-center relative overflow-hidden">
           <!-- Brilho interno sutil -->
           <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_25%,rgba(243,213,141,0.18),transparent_70%)]"></div>
 
-          <!-- Emblema SVG personalizado: Casa acolhedora + iniciais CG -->
-          <svg
-            viewBox="0 0 120 120"
-            class="w-20 h-20 sm:w-24 sm:h-24 relative z-10"
-            role="img"
-            aria-label="Emblema Casa da Gente"
-          >
-            <defs>
-              <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#f7df9c" />
-                <stop offset="50%" stop-color="#d4af37" />
-                <stop offset="100%" stop-color="#9e7619" />
-              </linearGradient>
-            </defs>
-            <!-- Moldura circular interna pontilhada/fina -->
-            <circle
-              cx="60"
-              cy="60"
-              r="52"
-              fill="none"
-              stroke="url(#goldGrad)"
-              stroke-width="1"
-              stroke-dasharray="3 3"
-              opacity="0.55"
-            />
-            <!-- Telhado e fachada estilizada -->
-            <path
-              d="M32 54 L60 31 L88 54"
-              fill="none"
-              stroke="url(#goldGrad)"
-              stroke-width="2.6"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-            <path
-              d="M38 51 V84 C38 86.2 39.8 88 42 88 H78 C80.2 88 82 86.2 82 84 V51"
-              fill="none"
-              stroke="url(#goldGrad)"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              opacity="0.85"
-            />
-            <!-- Monograma central -->
-            <text
-              x="60"
-              y="72"
-              text-anchor="middle"
-              fill="url(#goldGrad)"
-              font-family="Cinzel, serif"
-              font-size="21"
-              font-weight="700"
-              letter-spacing="2"
-            >
-              CG
-            </text>
-          </svg>
+          <img
+            src="logo.png"
+            class="relative z-10 h-16 w-16 object-contain sm:h-20 sm:w-20"
+            alt="Logo Casa da Gente Eco Lounge"
+          />
         </div>
       </div>
 
       <!-- Título -->
       <h1
         id="profileTitle"
-        class="font-display text-3xl sm:text-4xl font-semibold tracking-wide gold-text"
+        class="w-72 max-w-full"
       >
-        Casa da Gente
+        <img
+          src="wordmark.png"
+          class="mx-auto block h-auto w-full"
+          alt="Casa da Gente"
+        />
       </h1>
 
       <!-- Subtítulo / Tagline -->
@@ -538,7 +505,10 @@
       const locationEl = document.getElementById('locationText');
       const container = document.getElementById('linksContainer');
 
-      if (titleEl) titleEl.textContent = CONFIG.title;
+      if (titleEl) {
+        const titleImage = titleEl.querySelector('img');
+        if (titleImage) titleImage.alt = CONFIG.title;
+      }
       if (taglineEl) taglineEl.textContent = CONFIG.tagline;
       if (bioEl) bioEl.textContent = CONFIG.bio;
       if (locationEl) locationEl.textContent = CONFIG.cityState;
